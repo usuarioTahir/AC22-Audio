@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AC22 MP09</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:      #0a0e27;
+      --card:    #111d3d;
+      --border:  #1a2f5a;
+      --neon1:   #00bfff;
+      --neon2:   #00e5ff;
+      --neon3:   #00ff88;
+      --neon4:   #7c3aed;
+      --text:    #e0e6ff;
+      --muted:   #7080b0;
+      --sans:    'Syne', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      font-family: var(--sans);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 40px 24px 64px;
+    }
+
+    .taula-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    table {
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      background: var(--card);
+      border: 2px solid var(--text);
+      box-shadow: 4px 4px 0px var(--neon1);
+    }
+
+    thead tr { background: #000000; }
+
+    thead th {
+      font-size: 0.67rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--neon3);
+      font-weight: 700;
+      padding: 10px 14px;
+      text-align: center;
+    }
+
+    tbody tr { border-bottom: 1.5px solid var(--border); transition: background 0.1s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #1a2943; }
+
+    tbody td {
+      padding: 8px 14px;
+      text-align: center;
+      vertical-align: middle;
+      font-size: 0.78rem;
+    }
+
+    tbody td:first-child { font-weight: 800; color: var(--neon1); }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      font-size: 0.67rem;
+      font-weight: 800;
+      border: 1.5px solid currentColor;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .badge-low   { color: #ff4466; background: #3a0f1f; }
+    .badge-mid   { color: #ffd700; background: #3a3000; }
+    .badge-high  { color: #00dd66; background: #0a3a1f; }
+    .badge-vhigh { color: #2196f3; background: #0a1f3a; }
+
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--text);
+      border-radius: 0;
+      padding: 20px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 4px 4px 0px var(--text);
+      transition: box-shadow 0.15s, transform 0.15s;
+    }
+
+    .card:hover {
+      box-shadow: 6px 6px 0px var(--neon1);
+      transform: translate(-2px, -2px);
+    }
+
+    .card:nth-child(1) { border-top: 4px solid var(--neon1); }
+    .card:nth-child(2) { border-top: 4px solid var(--neon2); }
+    .card:nth-child(3) { border-top: 4px solid var(--neon3); }
+    .card:nth-child(4) { border-top: 4px solid var(--neon4); }
+    .card:nth-child(5) { border-top: 4px solid var(--neon1); }
+    .card:nth-child(6) { border-top: 4px solid var(--neon2); }
+
+    .card:nth-child(1):hover { box-shadow: 6px 6px 0px var(--neon1); }
+    .card:nth-child(2):hover { box-shadow: 6px 6px 0px var(--neon2); }
+    .card:nth-child(3):hover { box-shadow: 6px 6px 0px var(--neon3); }
+    .card:nth-child(4):hover { box-shadow: 6px 6px 0px var(--neon4); }
+    .card:nth-child(5):hover { box-shadow: 6px 6px 0px var(--neon1); }
+    .card:nth-child(6):hover { box-shadow: 6px 6px 0px var(--neon2); }
+
+    .card-header { display: flex; align-items: center; gap: 10px; background: #000000; padding: 10px; border-radius: 0; margin: -20px -18px 0; padding-left: 18px; }
+
+    .format-pill {
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      background: #003a7f;
+      color: #00ff88;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .card-title { font-size: 0.88rem; font-weight: 700; color: #e0e6ff; }
+
+    audio {
+      width: 100%;
+      height: 34px;
+      border-radius: 0;
+      accent-color: var(--neon1);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+    }
+
+    .btn {
+      padding: 6px 2px;
+      font-size: 0.7rem;
+      font-family: var(--sans);
+      font-weight: 700;
+      border: 1.5px solid var(--text);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 0;
+      cursor: pointer;
+      transition: all 0.1s;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .btn:hover   { background: var(--text); color: var(--neon3); }
+    .btn.d:hover { background: var(--neon1); border-color: var(--neon1); color: #fff; }
+    .btn:active  { transform: scale(0.95); }
+
+    .status {
+      font-size: 0.67rem;
+      color: var(--muted);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .status span.on { color: var(--neon1); }
+
+    h1 {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 40px;
+      color: var(--neon1);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 20px var(--neon1);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Comparacion de sonido segun diferentes formatos de audio</h1>
+
+  <div class="taula-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Format</th>
+          <th>Canals</th>
+          <th>Freqüència</th>
+          <th>Qualitat</th>
+          <th>Mida</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>MP3</td><td>Mono</td><td>8 000 Hz</td>
+          <td><span class="badge badge-low">Baixa</span></td><td>552 KB</td>
+        </tr>
+        <tr>
+          <td>MP3</td><td>Estèreo</td><td>16 000 Hz</td>
+          <td><span class="badge badge-mid">Mitja</span></td><td>2.124 KB</td>
+        </tr>
+        <tr>
+          <td>MP3</td><td>Estèreo</td><td>44 100 Hz</td>
+          <td><span class="badge badge-high">Alta</span></td><td>4.123 KB</td>
+        </tr>
+        <tr>
+          <td>WAV</td><td>Mono</td><td>16 000 Hz</td>
+          <td><span class="badge badge-high">Alta</span></td><td>5.501 KB</td>
+        </tr>
+        <tr>
+          <td>WAV</td><td>Mono</td><td>44 100 Hz</td>
+          <td><span class="badge badge-vhigh">Molt alta</span></td><td>15.160 KB</td>
+        </tr>
+        <tr>
+          <td>WAV</td><td>Estèreo</td><td>44 100 Hz</td>
+          <td><span class="badge badge-vhigh">Molt alta</span></td><td>30.379 KB</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid" id="players"></div>
+
+  <script>
+
+    const tracks = [
+      { id:'a1', fmt:'MP3', title:'Mono · 8 000 Hz',     src:'MP3%20-%20Mono%20-%208000%20Hz.mp3',          type:'audio/mpeg' },
+      { id:'a2', fmt:'MP3', title:'Estéreo · 16 000 Hz', src:'MP3%20-%20Est%C3%A9reo%20-%2016000%20Hz.mp3', type:'audio/mpeg' },
+      { id:'a3', fmt:'MP3', title:'Estéreo · 44 100 Hz', src:'MP3%20-%20Est%C3%A9reo%20-%2044100%20Hz.mp3', type:'audio/mpeg' },
+      { id:'a4', fmt:'WAV', title:'Mono · 16 000 Hz',    src:'WAV%20-%20Mono%20-%2016000%20Hz.wav',          type:'audio/wav'  },
+      { id:'a5', fmt:'WAV', title:'Mono · 44 100 Hz',    src:'WAV%20-%20Mono%20-%2044100%20Hz.wav',          type:'audio/wav'  },
+      { id:'a6', fmt:'WAV', title:'Estéreo · 44 100 Hz', src:'WAV%20-%20Est%C3%A9reo%20-%2044100%20Hz.wav', type:'audio/wav'  },
+    ];
+
+    const grid = document.getElementById('players');
+
+    tracks.forEach(t => {
+      grid.insertAdjacentHTML('beforeend', `
+        <div class="card">
+          <div class="card-header">
+            <span class="format-pill">${t.fmt}</span>
+            <span class="card-title">${t.title}</span>
+          </div>
+          <audio id="${t.id}" controls>
+            <source src="${t.src}" type="${t.type}">
+          </audio>
+          <div class="controls">
+            <button class="btn"   onclick="ctrl('${t.id}','play')">▶ Play</button>
+            <button class="btn d" onclick="ctrl('${t.id}','pause')">⏸ Pausa</button>
+            <button class="btn"   onclick="ctrl('${t.id}','volUp')">Vol +</button>
+            <button class="btn d" onclick="ctrl('${t.id}','volDown')">Vol −</button>
+            <button class="btn"   onclick="ctrl('${t.id}','velUp')">Vel +</button>
+            <button class="btn d" onclick="ctrl('${t.id}','velDown')">Vel −</button>
+            <button class="btn"   onclick="ctrl('${t.id}','skip',5)">+5s</button>
+            <button class="btn d" onclick="ctrl('${t.id}','skip',-5)">−5s</button>
+          </div>
+          <div class="status" id="s${t.id}">
+            <span>vol: 1.0</span><span>vel: 1.00x</span>
+          </div>
+        </div>
+      `);
+
+      const audio = document.getElementById(t.id);
+      audio.addEventListener('volumechange', () => updateStatus(t.id, audio));
+      audio.addEventListener('ratechange',   () => updateStatus(t.id, audio));
+    });
+
+    function ctrl(id, action, val) {
+      const a = document.getElementById(id);
+      if (!a) return;
+      switch (action) {
+        case 'play':    a.play(); break;
+        case 'pause':   a.pause(); break;
+        case 'volUp':   a.volume = Math.min(1,    +(a.volume + 0.1).toFixed(1)); break;
+        case 'volDown': a.volume = Math.max(0,    +(a.volume - 0.1).toFixed(1)); break;
+        case 'velUp':   a.playbackRate = Math.min(4,    +(a.playbackRate + 0.25).toFixed(2)); break;
+        case 'velDown': a.playbackRate = Math.max(0.25, +(a.playbackRate - 0.25).toFixed(2)); break;
+        case 'skip':    a.currentTime = Math.max(0, Math.min(a.duration||0, a.currentTime + val)); break;
+      }
+      updateStatus(id, a);
+    }
+
+    function updateStatus(id, audio) {
+      const s = document.getElementById('s' + id);
+      if (!s) return;
+      const [sv, sr] = s.querySelectorAll('span');
+      sv.textContent = 'vol: ' + audio.volume.toFixed(1);
+      sr.textContent = 'vel: ' + audio.playbackRate.toFixed(2) + 'x';
+      sv.classList.toggle('on', audio.volume !== 1);
+      sr.classList.toggle('on', audio.playbackRate !== 1);
+    }
+  </script>
+
+</body>
+</html>
